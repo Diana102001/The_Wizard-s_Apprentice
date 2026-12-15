@@ -19,5 +19,11 @@ paste any compile error from the Console and it will be fixed. Fastest path: run
 | `UI/ResultsBoard.cs` | Results board root | Time/errors per station, total, recognition rate |
 | `UI/RestartButton.cs` | 3D button (XR Simple Interactable) | Restarts the lesson |
 | `Data/PerformanceLogger.cs` | Same object as LessonManager | Logs times, errors and gestures to `results.csv` |
+<<<<<<< HEAD
 | `ThirdParty/DollarRecognizer/` | – | $1 recognizer (BSD-3, from GitHub, see `THIRD_PARTY_NOTICES.md`) |
 | `../Editor/WizardSceneBuilder.cs` | – | Menu items that configure Quest settings and build the whole scene with placeholder meshes |
+=======
+| `Editor/InteractionTestSceneBuilder.cs` | (editor only) | Menu *Wizard's Apprentice → Create Interaction Test Scene* |
+
+Written for Unity 6 + XR Interaction Toolkit 3.x. Not compiled yet: report any error message and it will be fixed.
+>>>>>>> 943e10e68c9640995345debe47919dcf0b0b2349
