@@ -11,6 +11,7 @@ Assets/WizardsApprentice/
     Levitation/  LevitationObject, PedestalGoal
     Potion/      PotionRecipe, Ingredient, Cauldron
     Spells/      DollarRecognizer, GestureTemplates, SpellCaster, SpellProjectile, SpellTarget, SpellStation
+  Editor/        AlchemyLabImporter (Alchemy Lab props -> URP)
 ```
 
 ---
@@ -35,6 +36,10 @@ Assets/WizardsApprentice/
    - LOW POLY – Magical Potions Pack (bottles)
    - Cauldron and classroom kit from Sketchfab (CC BY: write the author names in the technical document)
 3. **Pink materials?** The packs are older. Select the materials → **Edit → Rendering → Materials → Convert Selected Built-in Materials to URP**. If something stays pink, replace it with a simple URP/Lit material.
+
+## 1b. (Optional) Reuse the VR Alchemy Lab props
+
+To use the cauldron, flasks, books and other props from Unity's VR Alchemy Lab, follow [docs/AlchemyLab_Props.md](docs/AlchemyLab_Props.md). It covers a copy script and a one-click converter from HDRP to URP.
 
 ## 2. Build the scene
 
