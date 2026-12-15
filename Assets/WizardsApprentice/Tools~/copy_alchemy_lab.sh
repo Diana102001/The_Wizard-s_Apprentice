@@ -10,8 +10,9 @@ DST="$PROJECT/Assets/AlchemyLab"
 for f in Graph/Meshes Graph/Textures Graph/Materials Graph/Prefabs Graph/Animation Audio; do
   [ -d "$LAB/Assets/$f" ] || continue
   mkdir -p "$DST/$f"
-  rsync -a --exclude 'Shaders' --exclude 'Shaders.meta' --exclude 'CustomRenderTexture' --exclude 'CustomRenderTexture.meta' \
-        --exclude 'ControllerLeft.prefab*' --exclude 'ControllerRight.prefab*' "$LAB/Assets/$f/" "$DST/$f/"
+  tar -C "$LAB/Assets/$f" --exclude='./Shaders' --exclude='./Shaders.meta' --exclude='./CustomRenderTexture' \
+      --exclude='./CustomRenderTexture.meta' --exclude='./ControllerLeft.prefab*' --exclude='./ControllerRight.prefab*' -cf - . \
+    | tar -C "$DST/$f" -xf -
   echo "copied $f"
 done
 echo "Done. In Unity: Tools > Wizard's Apprentice > Alchemy Lab > 1. Convert HDRP materials to URP"

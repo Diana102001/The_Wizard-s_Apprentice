@@ -37,14 +37,19 @@ namespace WizardsApprentice.EditorTools
         {
             var roots = GetRoots();
             if (roots.Length == 0) { Warn(); return; }
+            ConvertMaterials(roots);
+        }
 
+        /// Converts every broken material under the given folders. Returns false if URP is missing.
+        public static bool ConvertMaterials(params string[] roots)
+        {
             Shader lit = Shader.Find("Universal Render Pipeline/Lit");
             Shader unlit = Shader.Find("Universal Render Pipeline/Unlit");
             if (lit == null || unlit == null)
             {
                 EditorUtility.DisplayDialog("URP not found",
                     "This project does not use the Universal Render Pipeline (URP). Use a URP project (the Quest needs URP).", "OK");
-                return;
+                return false;
             }
 
             var report = new StringBuilder("Alchemy Lab material conversion\n\n");
@@ -81,6 +86,7 @@ namespace WizardsApprentice.EditorTools
                              "liquid wobble, colour masks or animated glow are lost). Tweak colours by hand if needed.\n\n");
             WriteReport(roots[0], report.ToString());
             Debug.Log($"[AlchemyLab] Converted {converted} materials ({approx} approximate). Report: {roots[0]}/ConversionReport.txt");
+            return true;
         }
 
         static bool NeedsConversion(Material m)
@@ -319,6 +325,11 @@ namespace WizardsApprentice.EditorTools
         {
             var roots = GetRoots();
             if (roots.Length == 0) { Warn(); return; }
+            CleanPrefabs(roots);
+        }
+
+        public static void CleanPrefabs(params string[] roots)
+        {
             string[] guids = AssetDatabase.FindAssets("t:Prefab", roots);
             int removed = 0, prefabs = 0;
 

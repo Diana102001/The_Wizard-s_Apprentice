@@ -1,0 +1,54 @@
+THE WIZARD'S APPRENTICE – Unity 6 package (VR lesson + Alchemy Lab props)
+=========================================================================
+
+No git and no cloning needed. You need Unity Hub, Unity 6 (any 6.x version) and about 15 minutes.
+
+1. CREATE THE PROJECT
+   - Open Unity Hub, then New project, then Unity 6.x.
+   - Pick the template called "VR". Download it if the Hub asks.
+   - This template already has URP, OpenXR, the XR Interaction Toolkit and the XR rig.
+   - Give it a name and click Create. Wait until Unity has finished opening.
+
+2. COPY THE FILES
+   - Close Unity.
+   - Copy the "Assets" folder from this zip into your project folder. Choose "merge / replace" if asked.
+     You should end up with:  YourProject/Assets/AlchemyLab  and  YourProject/Assets/WizardsApprentice
+   - Open the project again in Unity Hub. The first import takes a few minutes.
+
+3. ONE-CLICK SETUP
+   - A window "The Wizard's Apprentice" appears. Click "Set up now".
+   - It converts the Alchemy Lab materials for the Quest, then builds and opens the lesson scene
+     (Assets/WizardsApprentice/Scenes/WizardLesson.unity).
+   - If the window doesn't appear: Tools > Wizard's Apprentice > Setup Everything.
+   - If it says the XR rig was imported: wait until compiling ends, then run Setup Everything again.
+
+4. PLAY
+   - On the PC with the headset (quickest):
+       a. Install the Meta Quest Link app on the PC and connect the Quest by cable or Air Link.
+       b. In the headset, turn on Quest Link.
+       c. In Unity: Edit > Project Settings > XR Plug-in Management, open the Windows tab and tick OpenXR.
+       d. Press Play.
+   - Without a headset: in the Package Manager, open XR Interaction Toolkit > Samples and import
+     "XR Device Simulator". Drag its prefab into the scene and press Play.
+   - In the Editor, press N to skip to the next station.
+   - On the Quest itself:
+       a. File > Build Profiles > Android > Switch Platform.
+       b. Project Settings > XR Plug-in Management > Android tab: tick OpenXR and "Meta Quest Support".
+       c. Plug in the Quest (Developer Mode on) and click Build And Run.
+
+THE LESSON
+   - Pick up the wand from the stand (grip button).
+   - Lesson 1, Levitation: point the wand at the book on the left table, hold grip, and float the book onto the glowing pedestal.
+   - Lesson 2, Potion: follow the floating book. Drop cyan, then orange, stir 3 turns with the wand inside the cauldron, then pink.
+   - Lesson 3, Spells: hold the trigger and draw the shape in the air, then release.
+       Fire = triangle     Shield = circle     Lightning = letter Z
+   - Results board: time, errors and the spell recognition rate.
+     Each event is also saved to wizard_log.csv (see Assets/WizardsApprentice/README.md).
+
+NOTES
+   - The Alchemy Lab props come from Unity Technologies' "VR Alchemy Lab" sample (2019, HDRP).
+     Their textures were reduced to 1K and their sounds converted to OGG so the zip stays small.
+     The special effects of the original (liquid wobble, pouring, animated book) are not included.
+     Credit "VR Alchemy Lab – Unity Technologies" in the technical document.
+   - Code and full guide: https://github.com/Diana102001/The_Wizard-s_Apprentice
+   - Something red in the Console? Copy the first error message and send it, so it can be fixed.

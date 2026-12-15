@@ -11,7 +11,7 @@ Assets/WizardsApprentice/
     Levitation/  LevitationObject, PedestalGoal
     Potion/      PotionRecipe, Ingredient, Cauldron
     Spells/      DollarRecognizer, GestureTemplates, SpellCaster, SpellProjectile, SpellTarget, SpellStation
-  Editor/        AlchemyLabImporter (Alchemy Lab props -> URP)
+  Editor/        AlchemyLabImporter (Alchemy Lab props -> URP), LessonSceneBuilder (one-click scene), WizardAutoSetup
 ```
 
 ---
@@ -40,6 +40,12 @@ Assets/WizardsApprentice/
 ## 1b. (Optional) Reuse the VR Alchemy Lab props
 
 To use the cauldron, flasks, books and other props from Unity's VR Alchemy Lab, follow [docs/AlchemyLab_Props.md](docs/AlchemyLab_Props.md). It covers a copy script and a one-click converter from HDRP to URP.
+
+## 1c. (Fastest) Build the whole scene in one click
+
+With the project made from the Unity 6 **VR** template: **Tools → Wizard's Apprentice → Setup Everything**. It converts the Alchemy Lab props (if they are in `Assets/AlchemyLab`), then builds `Assets/WizardsApprentice/Scenes/WizardLesson.unity` with the room, the XR rig, the wand, the three stations, the book and the results board. See [docs/HOW_TO_RUN_zip.txt](docs/HOW_TO_RUN_zip.txt).
+
+The manual steps below explain what the builder does, so you can change the scene by hand.
 
 ## 2. Build the scene
 
