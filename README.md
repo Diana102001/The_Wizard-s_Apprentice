@@ -16,13 +16,18 @@ The user holds the controller as a wand and follows a short guided lesson:
 
 - Unity (LTS) + XR Interaction Toolkit, built from the XRI Examples project
 - Meta Quest standalone build (Android), teleport-only locomotion
+- [$1 Unistroke Recognizer](https://github.com/dli7319/unity-dollar-recognizer) (BSD-3) for the spell gestures
 - Free fantasy assets only (no official Harry Potter names, logos, music or models)
 
 ## Repository layout
 
 | Path | Content |
 |------|---------|
-| `docs/` | Design documents for each session |
+| `docs/` | Design documents, setup guide, Session 3 implementation guide, user-test protocol |
+| `Assets/Scripts/` | All C# scripts (lesson, stations, UI, logging) + the $1 recognizer from GitHub (`ThirdParty/`) |
+| `Assets/Editor/WizardSceneBuilder.cs` | Menu items that configure the project for Quest and build the classroom scene |
+| `tools/analyze_results.py` | Summarises the `results.csv` files from the user tests |
+| `THIRD_PARTY_NOTICES.md` | Licenses of reused code |
 | Unity project (root) | Created in Session 2 from the XR Interaction Toolkit Examples |
 
 ## Planning
@@ -33,6 +38,11 @@ The user holds the controller as a wand and follows a short guided lesson:
 | 2 | First prototype running on the headset |
 | 3 | Complete system |
 | 4 | Demonstration, final design document, technical document |
+
+## Status
+
+All scripts for the complete lesson are written (Session 3): see `docs/Session3_Implementation.md`.
+They still need to be imported in Unity, compiled and tested on the Quest.
 
 ## Setup (Session 2)
 

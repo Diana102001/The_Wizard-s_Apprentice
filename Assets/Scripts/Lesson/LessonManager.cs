@@ -23,6 +23,8 @@ namespace WizardsApprentice.Lesson
             [TextArea(2, 4)] public string instruction;
             [Tooltip("Optional teleport anchor of the station, highlighted when the step starts.")]
             public GameObject stationHighlight;
+            [Tooltip("Optional point where the instruction book floats during this step.")]
+            public Transform bookAnchor;
         }
 
         [SerializeField] InstructionBook instructionBook;
@@ -31,7 +33,7 @@ namespace WizardsApprentice.Lesson
         {
             new StepInfo { step = LessonStep.PickUpWand,    instruction = "Welcome, apprentice!\nPick up your wand from its stand." },
             new StepInfo { step = LessonStep.Levitation,    instruction = "Levitation\nPoint your wand at the feather, hold the trigger and place it on the pedestal." },
-            new StepInfo { step = LessonStep.PotionBrewing, instruction = "Potion brewing\nAdd ingredient A, then B, stir 3 times, then add C." },
+            new StepInfo { step = LessonStep.PotionBrewing, instruction = "Potion brewing\nAdd ingredient A (red), then B (green), stir 3 times, then add C (yellow)." },
             new StepInfo { step = LessonStep.SpellCasting,  instruction = "Spell casting\nHold the trigger and draw a circle, a zigzag or a triangle at the target." },
             new StepInfo { step = LessonStep.Results,       instruction = "Well done!\nLook at the results board. Press restart to try again." },
         };
@@ -39,6 +41,16 @@ namespace WizardsApprentice.Lesson
         public UnityEvent<LessonStep> onStepStarted;
         public UnityEvent<LessonStep> onStepCompleted;
         public UnityEvent<LessonStep> onError;
+
+        /// <summary>Raised on every restart (stations reset themselves here).</summary>
+        public event Action LessonRestarted;
+        /// <summary>C# event version of onStepStarted, for scripts (stations, results board).</summary>
+        public event Action<LessonStep> StepStarted;
+
+        public PerformanceLogger Logger => logger;
+        public int GestureAttempts { get; private set; }
+        public int GestureSuccesses { get; private set; }
+        public float RecognitionRate => GestureAttempts == 0 ? 0f : (float)GestureSuccesses / GestureAttempts;
 
         public LessonStep CurrentStep { get; private set; }
         public float LessonStartTime { get; private set; }
@@ -62,8 +74,11 @@ namespace WizardsApprentice.Lesson
         {
             stepDurations.Clear();
             stepErrors.Clear();
+            GestureAttempts = 0;
+            GestureSuccesses = 0;
             LessonStartTime = Time.time;
             if (logger != null) logger.BeginSession();
+            LessonRestarted?.Invoke();
             StartStep(LessonStep.PickUpWand);
         }
 
@@ -87,6 +102,19 @@ namespace WizardsApprentice.Lesson
             onError?.Invoke(step);
         }
 
+        /// <summary>Spell station: count one recognition attempt (for the recognition rate).</summary>
+        public void RecordGesture(bool recognised)
+        {
+            GestureAttempts++;
+            if (recognised) GestureSuccesses++;
+        }
+
+        /// <summary>Show a short hint in the book without changing the step (e.g. "Stir 1/3").</summary>
+        public void ShowHint(string text)
+        {
+            if (instructionBook != null) instructionBook.ShowInstruction(text);
+        }
+
         public int GetErrors(LessonStep step) => stepErrors.TryGetValue(step, out var n) ? n : 0;
 
         public int TotalErrors
@@ -103,11 +131,16 @@ namespace WizardsApprentice.Lesson
                 if (info.stationHighlight != null) info.stationHighlight.SetActive(info.step == step);
 
             var current = steps.Find(s => s.step == step);
-            if (instructionBook != null && current != null) instructionBook.ShowInstruction(current.instruction);
+            if (instructionBook != null && current != null)
+            {
+                if (current.bookAnchor != null) instructionBook.MoveTo(current.bookAnchor);
+                instructionBook.ShowInstruction(current.instruction);
+            }
 
             if (step == LessonStep.Results && logger != null)
                 logger.EndSession(Time.time - LessonStartTime, TotalErrors);
 
+            StepStarted?.Invoke(step);
             onStepStarted?.Invoke(step);
         }
     }

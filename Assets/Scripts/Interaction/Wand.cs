@@ -44,6 +44,14 @@ namespace WizardsApprentice.Interaction
             }
         }
 
+        void Update()
+        {
+            // After a restart the user may still hold the wand: count it as picked up.
+            var lesson = LessonManager.Instance;
+            if (grab.isSelected && lesson != null && lesson.CurrentStep == LessonStep.PickUpWand)
+                lesson.CompleteStep(LessonStep.PickUpWand);
+        }
+
         void OnEnable()
         {
             grab.selectEntered.AddListener(OnGrabbed);
