@@ -22,7 +22,7 @@ The user holds the controller as a wand and follows a short guided lesson:
 
 | Path | Content |
 |------|---------|
-| `docs/` | Design documents for each session |
+| `docs/` | Design documents and guides. **Start with `docs/Run_Interactions_Test.md`** |
 | Unity project (root) | Created in Session 2 from the XR Interaction Toolkit Examples |
 
 ## Planning
